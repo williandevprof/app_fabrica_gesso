@@ -1,0 +1,51 @@
+
+#addVenda
+{
+	position: relative;
+	left: 625px;
+	bottom: 34px;
+}
+
+#conteudo
+{
+	position: relative;
+	left: 180px;
+	top: 25px;
+	color: green;
+	font-size: 14px;
+	font-weight: bold;
+}
+
+
+
+ul.tab li
+{
+    display: inline;
+    padding: 10px;
+    color: White;
+    cursor: pointer;
+}
+
+ul.tab
+{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* coloca um backgrond na linha selecionada na grid de produtos */
+.LinhaSelecionadaGridProdutosPedidos {
+    background-color: #00F;
+    color: white;
+}
+
+
+/* Deixa o botão de fechar dos dialogs invisiveis */
+.ui-dialog-titlebar-close {
+	visibility: hidden;
+}
+
+
+
+
+

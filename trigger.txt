@@ -1,0 +1,39 @@
+trigger que atualiza o estoque depois de realizar compra de produtos
+
+CREATE TRIGGER `Tgr_atualiza_estoque` AFTER INSERT 
+ON `compras` 
+FOR EACH ROW 
+UPDATE estoque SET Quantidade = Quantidade + NEW.Quantidade 
+WHERE  Produto_idProduto = new.Produto_idProduto;
+
+
+trigger que atualiza o estoque depois de realizar o cadastro do produto
+
+CREATE TRIGGER `trg_atualiza_produto_estoque` AFTER INSERT ON 
+`produto` 
+FOR EACH ROW 
+INSERT INTO estoque (Produto_idProduto, Quantidade) VALUES (NEW.idProduto, 0);
+
+
+trigger que da baixa no estoque apos a realização do pedido
+
+CREATE TRIGGER `Tgr_baixa_estoque` AFTER INSERT 
+ON `pedido_produto` 
+FOR EACH ROW 
+UPDATE estoque SET Quantidade = Quantidade - NEW.Quantidade 
+WHERE  Produto_idProduto = new.Produto_idProduto;
+
+
+
+trigger que volta a quantidade em estoque do produto
+apos o pedido ser cancelado
+
+CREATE TRIGGER `Tgr_volta_estoque` AFTER UPDATE 
+ON `Pedido_Produto` 
+FOR EACH ROW 
+IF (NEW.Situacao = 'CANCELADO') THEN
+BEGIN 
+UPDATE estoque as e SET e.Quantidade = e.Quantidade + NEW.Quantidade
+WHERE e.Produto_idProduto = NEW.Produto_idProduto; 
+END;
+END IF;
